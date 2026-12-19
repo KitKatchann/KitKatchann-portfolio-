@@ -5,7 +5,7 @@ const GAMES = [
   "Ride a Pet",
   "Drag an Egg",
   "Find the Anomaly",
-  "Monkey Rivals",
+  null,
   "Headliners",
   "Escape Tsunami For Brainrot"
 ];
@@ -30,7 +30,7 @@ async function findGame(name) {
 
 module.exports = async (req, res) => {
   try {
-    const found = await Promise.all(GAMES.map((n) => findGame(n).catch(() => null)));
+        const found = await Promise.all(GAMES.map((n) => (n ? findGame(n).catch(() => null) : null)));
     const ids = found.filter(Boolean).map((g) => g.universeId);
     let live = {};
     let icons = {};

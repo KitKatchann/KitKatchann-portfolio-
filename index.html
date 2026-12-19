@@ -4,36 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KitKat – Discord Staff Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{font:18px/1.6 system-ui,sans-serif;max-width:560px;margin:60px auto;padding:0 20px;color:#111;background:#fff}
-h1{font-size:36px;margin:0 0 4px}
-h2{font-size:14px;color:#666;margin:40px 0 12px}
-p{margin:0 0 12px}
-.sub{color:#666;margin-bottom:24px}
-a{color:#5865f2}
-.s{padding:14px 0;border-top:1px solid #eee}
-.s b{display:block;font-size:19px}
-.s span{color:#666;font-size:15px;display:block}
-@media(prefers-color-scheme:dark){body{background:#000;color:#eee}.sub,h2,.s span{color:#999}a{color:#8c96ff}.s{border-color:#222}}
+:root{--bg:#0b0b0d;--card:#151518;--line:#2a2a30;--ink:#f1f1f3;--muted:#8d8d98;--acc:#7a86f7;--green:#3ecf8e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:40px 18px 60px}
+h1{font-size:42px;margin:0;font-weight:700;letter-spacing:-.03em}
+h2{font-size:20px;margin:44px 0 16px;font-weight:600;letter-spacing:-.02em}
+.tag{display:inline-block;background:#1d1d22;border:1px solid var(--line);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:500;margin-bottom:14px;color:var(--muted)}
+.lede{color:var(--muted);margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.game{display:flex;gap:14px;align-items:flex-start}
+.icon{width:72px;height:72px;border-radius:14px;border:1px solid var(--line);background:#1d1d22;display:grid;place-items:center;font-size:30px;flex:none;overflow:hidden}
+.icon img{width:100%;height:100%;object-fit:cover;display:block}
+.info{min-width:0;flex:1}
+.info h3{margin:0;font-size:18px;line-height:1.3;font-weight:600}
+.role{display:inline-block;background:#1d1d22;border:1px solid var(--line);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:500;margin:6px 6px 0 0}
+.role.old{color:var(--muted)}
+.peak{font-size:14px;color:var(--muted);margin-top:6px}
+.live{font-size:14px;font-weight:500;margin-top:2px;color:var(--muted)}
+.live.on{color:var(--green)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{font:500 13px "Inter",sans-serif;text-decoration:none;color:var(--ink);background:#1d1d22;border:1px solid var(--line);border-radius:8px;padding:5px 14px}
+.pill:hover{border-color:#55555e}
+.pill.b{background:var(--ink);color:#000;border-color:var(--ink)}
+.pill[hidden]{display:none}
+.dc{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.av{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;position:relative;flex:none}
+.av:after{content:"";position:absolute;right:-1px;bottom:1px;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid var(--card)}
+.dc b{font-size:19px;display:block;line-height:1.2}
+.dc span{color:var(--muted);font-size:15px}
+.msg{margin-left:auto;font:600 15px "Inter",sans-serif;text-decoration:none;color:#fff;background:var(--acc);border-radius:8px;padding:9px 22px}
+.hint{font-size:13px;color:var(--muted);margin:12px 0 0}
 </style>
 </head>
 <body>
-<h1>KitKat</h1>
-<p class="sub">Discord staff for game communities</p>
-<p>I moderate and help manage Discord servers for popular games, including communities with over 1M peak concurrent players.</p>
+<div class="wrap">
+  <span class="tag">Discord staff</span>
+  <h1>KitKat</h1>
+  <p class="lede">I moderate and help manage Discord servers for popular Roblox games, including communities with over 1M peak concurrent players.</p>
 
-<h2>Current</h2>
-<div class="s"><b><a href="https://discord.gg/ilgames">Break and Steal an Egg</a></b><span>Senior Moderator · 1M+ peak CCU</span></div>
-<div class="s"><b><a href="https://discord.gg/qRzxvrDxZ">Ride a Pet</a></b><span>Senior Moderator · 1M+ peak CCU</span></div>
-<div class="s"><b><a href="https://discord.gg/CpaupMMVP">Drag an Egg</a></b><span>HR · 20k+ peak CCU</span></div>
-<div class="s"><b><a href="https://discord.gg/findtheanomaly">Find the Anomaly</a></b><span>Moderator · 20k+ peak CCU</span></div>
-<div class="s"><b><a href="https://discord.gg/monkeyrivals">Monkey Rivals</a></b><span>Assistant Manager · In development</span></div>
-<div class="s"><b><a href="https://discord.gg/5PDPuKFwq">Headliners</a></b><span>Trial Moderator · 800+ peak CCU</span></div>
+  <h2>Current servers</h2>
+  <div class="card game"><div class="icon">🥚</div><div class="info"><h3>Break and Steal an Egg</h3><span class="role">Senior Moderator</span><div class="peak">1M+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/ilgames">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
+  <div class="card game"><div class="icon">🐾</div><div class="info"><h3>Ride a Pet</h3><span class="role">Senior Moderator</span><div class="peak">1M+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/qRzxvrDxZ">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
+  <div class="card game"><div class="icon">🐣</div><div class="info"><h3>Drag an Egg</h3><span class="role">HR</span><div class="peak">20k+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/CpaupMMVP">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
+  <div class="card game"><div class="icon">🔍</div><div class="info"><h3>Find the Anomaly</h3><span class="role">Moderator</span><div class="peak">20k+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/findtheanomaly">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
+  <div class="card game"><div class="icon">🐵</div><div class="info"><h3>Monkey Rivals</h3><span class="role">Assistant Manager</span><div class="peak">In development</div><div class="live"></div><div class="links"><a class="pill" href="https://discord.gg/monkeyrivals">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
+  <div class="card game"><div class="icon">🎤</div><div class="info"><h3>Headliners</h3><span class="role">Trial Moderator</span><div class="peak">800+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/5PDPuKFwq">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
 
-<h2>Former</h2>
-<div class="s"><b><a href="https://discord.gg/escape-tsunami-for-brainrots-1457898509377343500">Escape Tsunami For Brainrot</a></b><span>Senior Moderator · 1M+ peak CCU</span></div>
+  <h2>Former</h2>
+  <div class="card game"><div class="icon">🌊</div><div class="info"><h3>Escape Tsunami For Brainrot</h3><span class="role old">Senior Moderator (former)</span><div class="peak">1M+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/escape-tsunami-for-brainrots-1457898509377343500">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
 
-<h2>Contact</h2>
-<p>Discord: <b>kitkatchann</b></p>
+  <h2>Message me</h2>
+  <div class="card">
+    <div class="dc">
+      <div class="av">K</div>
+      <div><b>KitKat</b><span>@kitkatchann</span></div>
+      <a class="msg" href="https://discord.com/users/986492656257482843">Message</a>
+    </div>
+    <p class="hint">Tap Message, then tap Message again on my Discord profile to open our DMs.</p>
+  </div>
+</div>
+
+<script>
+var cards=document.querySelectorAll(".game");
+fetch("/api/games").then(function(r){return r.json()}).then(function(list){
+  list.forEach(function(g,i){
+    var c=cards[i]; if(!c||!g) return;
+    if(g.icon){c.querySelector(".icon").innerHTML='<img alt="" src="'+g.icon+'">'}
+    if(typeof g.playing==="number"){
+      var l=c.querySelector(".live"); l.textContent="🟢 "+g.playing.toLocaleString()+" playing now"; l.className="live on";
+    }
+    if(g.url){var p=c.querySelector("[data-play]"); p.href=g.url; p.hidden=false}
+  });
+}).catch(function(){});
+fetch("/api/servers").then(function(r){return r.json()}).then(function(list){
+  list.forEach(function(s,i){
+    var c=cards[i]; if(!c||!s||typeof s.members!=="number") return;
+    var d=document.createElement("div");
+    d.style.cssText="font-size:14px;font-weight:500;color:#a8b0ff;margin-top:2px";
+    d.textContent="💬 "+s.members.toLocaleString()+" members"+(s.online?" · "+s.online.toLocaleString()+" online":"");
+    c.querySelector(".peak").after(d);
+  });
+}).catch(function(){});
+</script>
 </body>
 </html>

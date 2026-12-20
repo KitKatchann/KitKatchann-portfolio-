@@ -1,132 +1,202 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KitKat – Discord Staff Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b0b0d;--card:#151518;--line:#2a2a30;--ink:#f1f1f3;--muted:#8d8d98;--acc:#7a86f7;--green:#3ecf8e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:40px 18px 90px}
-h1{font-size:42px;margin:0;font-weight:700;letter-spacing:-.03em}
-h2{font-size:20px;margin:44px 0 16px;font-weight:600;letter-spacing:-.02em}
-.tag{display:inline-block;background:#1d1d22;border:1px solid var(--line);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:500;margin-bottom:14px;color:var(--muted)}
-.lede{color:var(--muted);margin:8px 0 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.game{display:flex;gap:14px;align-items:flex-start}
-.icon{width:72px;height:72px;border-radius:14px;border:1px solid var(--line);background:#1d1d22;display:grid;place-items:center;font-size:30px;flex:none;overflow:hidden}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KitKat – Purple Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:hidden;padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}a{color:inherit}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 18px 110px}
+nav{display:flex;gap:18px;justify-content:center;padding:20px 0 6px;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+.hero{padding:30px 0 8px;text-align:var(--ha)}
+.hav{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:grid;place-items:center;font:700 34px var(--head);margin:0 var(--hm) 16px}
+h1{font:var(--hw) clamp(42px,12vw,68px)/1 var(--head);margin:0;letter-spacing:var(--ls)}
+.handle{color:var(--muted);margin:8px 0 14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:var(--hj)}
+.badges span,.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 13px;font-size:13px;font-weight:500}
+.lede{color:var(--muted);margin:18px var(--hm) 20px;max-width:560px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:var(--hj)}
+.btn{font:600 14px var(--font);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:10px 20px;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stats b{display:block;font:var(--sw) 30px/1.1 var(--head);color:var(--statc)}
+.stats span{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:4px}
+section{margin-top:44px}
+.k{font:600 13px var(--head);color:var(--acc);letter-spacing:.1em}
+h2{font:var(--hw) 26px/1.2 var(--head);margin:2px 0 18px;letter-spacing:var(--ls)}
+.sub{font:600 16px var(--head);margin:26px 0 10px;color:var(--muted)}
+.grid,.skills,.rev{display:grid;grid-template-columns:var(--cols);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.game{display:flex;gap:14px;align-items:flex-start}.game.old{opacity:.8}
+.icon{width:72px;height:72px;border-radius:calc(var(--r) - 2px);border:1px solid var(--line);background:#ffffff10;display:grid;place-items:center;font-size:30px;flex:none;overflow:hidden}
 .icon img{width:100%;height:100%;object-fit:cover;display:block}
-.info{min-width:0;flex:1}
-.info h3{margin:0;font-size:18px;line-height:1.3;font-weight:600}
-.role{display:inline-block;background:#1d1d22;border:1px solid var(--line);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:500;margin:6px 6px 0 0}
-.role.old{color:var(--muted)}
+.info{min-width:0;flex:1}.info h3{margin:0;font:600 18px/1.3 var(--head)}
+.role{display:inline-block;border:1px solid var(--line);background:#ffffff0a;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:500;margin-top:6px}
 .peak{font-size:14px;color:var(--muted);margin-top:6px}
-.live{font-size:14px;font-weight:500;margin-top:2px;color:var(--muted)}
-.live.on{color:var(--green)}
+.mem{font-size:14px;font-weight:500;color:var(--acc)}
+.live{font-size:14px;font-weight:500;color:var(--green)}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.pill{font:500 13px "Inter",sans-serif;text-decoration:none;color:var(--ink);background:#1d1d22;border:1px solid var(--line);border-radius:8px;padding:5px 14px}
-.pill:hover{border-color:#55555e}
+.pill{font:500 13px var(--font);text-decoration:none;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:8px;padding:5px 14px}
 .pill.b{background:var(--ink);color:#000;border-color:var(--ink)}
-.pill[hidden]{display:none}
+.skills h3{margin:0 0 4px;font:600 17px var(--head)}.skills p{margin:0;color:var(--muted);font-size:15px}
+.rev q{display:block;quotes:none;font-size:16px;margin-bottom:10px}.rev small{color:var(--muted)}
+.smp{font-style:normal;font-size:11px;border:1px dashed var(--muted);border-radius:6px;padding:0 6px;color:var(--muted);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .dc{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.av{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;position:relative;flex:none}
-.av:after{content:"";position:absolute;right:-1px;bottom:1px;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid var(--card)}
-.dc b{font-size:19px;display:block;line-height:1.2}
-.dc span{color:var(--muted);font-size:15px}
-.msg{margin-left:auto;font:600 15px "Inter",sans-serif;text-decoration:none;color:#fff;background:var(--acc);border-radius:8px;padding:9px 22px}
-.hint{font-size:13px;color:var(--muted);margin:12px 0 0}
-.fld{width:100%;background:#1d1d22;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:16px "Inter",sans-serif;padding:10px 12px;margin-bottom:10px}
+.dc .hav{width:60px;height:60px;font-size:24px;margin:0}
+.dc b{font-size:19px;display:block;line-height:1.2}.dc span{color:var(--muted);font-size:15px}
+.dc .btn{margin-left:auto}.hint{font-size:13px;color:var(--muted);margin:12px 0 0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
+.fld{width:100%;background:#ffffff0d;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:16px var(--font);padding:10px 12px;margin-bottom:10px}
 .fld:focus{outline:none;border-color:var(--acc)}
-.fbb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;font:600 14px "Inter",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.5)}
-.fbp{position:fixed;right:16px;bottom:calc(68px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));z-index:20;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
-.fbp[hidden]{display:none}
+.fbb,#mu{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;font:600 14px var(--font);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fbb{right:16px}#mu{left:16px}
+.fbp{position:fixed;right:16px;bottom:calc(68px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 30px #0009}
 .rate{display:flex;gap:6px;margin-bottom:10px}
-.rate button{flex:1;font-size:20px;background:#1d1d22;border:1px solid var(--line);border-radius:8px;padding:6px 0;cursor:pointer}
-.rate button.on{border-color:var(--acc);background:#23263f}
-.fbp .msg{margin-left:0;border:0;cursor:pointer;width:100%;text-align:center}
-.fbp .hint{margin:10px 0 0;text-align:center}
-</style>
-</head>
-<body>
+.rate button{flex:1;font-size:20px;background:#ffffff0d;border:1px solid var(--line);border-radius:8px;padding:6px 0;cursor:pointer}
+.rate button.on{border-color:var(--acc)}
+.fbp .btn{width:100%}.fbp .hint{text-align:center;margin:10px 0 0}
+#enter{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;text-align:center;cursor:pointer;transition:opacity .5s}
+#enter.go{opacity:0;pointer-events:none}
+.ek{color:var(--muted);letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+.en{font:var(--hw) clamp(52px,16vw,96px)/1.1 var(--head);color:var(--ink)}
+#enter p{color:var(--muted);animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.3}}
+.demo{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;font-size:12px;background:#000c;color:#fff;border:1px dashed #fff6;padding:2px 12px;border-radius:999px;white-space:nowrap}
+:root{--bg:#0f0a14;--card:#ffffff0d;--line:#ffffff1a;--ink:#f6effa;--muted:#a898b5;--acc:#c084fc;--acc2:#f472b6;--onacc:#1a0b26;--green:#5eead4;--r:20px;--font:"Outfit",system-ui,sans-serif;--head:"Outfit",system-ui,sans-serif;--hw:700;--ls:-.02em;--sh:0 8px 32px #0006;--cols:1fr;--w:720px;--ha:center;--hm:auto;--hj:center;--statc:var(--acc);--sw:700}
+@media(min-width:760px){:root{--cols:1fr 1fr;--w:960px}}
+.bg{background:radial-gradient(500px 400px at 15% 8%,#c084fc33,transparent),radial-gradient(500px 400px at 92% 35%,#f472b633,transparent),radial-gradient(600px 500px at 30% 95%,#5eead422,transparent)}
+.card,.stats div{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lede{margin-left:auto;margin-right:auto}
+.game{flex-wrap:wrap}.tg{cursor:pointer}
+.det{flex:0 0 100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.det>div{overflow:hidden;min-height:0}
+.card.open .det{grid-template-rows:1fr}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:14px}
+.dg div{background:#ffffff0a;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.dg b{display:block;font-size:15px;color:var(--ink)}.dg span{font-size:12px;color:var(--muted)}
+.ctl{margin:-6px 0 14px}.ctl .btn{padding:7px 16px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:34px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);scroll-margin-top:12px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:1;white-space:nowrap;font:600 14px var(--font);color:var(--muted);background:none;border:0;border-radius:calc(var(--r) + 2px);padding:9px 16px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:var(--onacc)}
+.pane{display:none;margin-top:28px}
+.pane.on{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+</style></head><body>
+<div class="bg"></div>
+<div id="enter"><div><div class="ek">portfolio</div><div class="en">KitKat</div><p>click anywhere to enter ♪</p></div></div>
+<button id="mu" type="button">♪ music on</button>
+<div class="demo" id="demo" hidden>Preview · sample numbers</div>
 <div class="wrap">
-  <span class="tag">Discord staff</span>
-  <h1>KitKat</h1>
-  <p class="lede">I moderate and help manage Discord servers for popular Roblox games, including communities with over 1M peak concurrent players.</p>
-
-  <h2>Current servers</h2>
-  <div class="card game"><div class="icon">🥚</div><div class="info"><h3>Break and Steal an Egg</h3><span class="role">Senior Moderator</span><div class="peak">1M+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/ilgames">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
-  <div class="card game"><div class="icon">🐾</div><div class="info"><h3>Ride a Pet</h3><span class="role">Senior Moderator</span><div class="peak">1M+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/qRzxvrDxZ">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
-  <div class="card game"><div class="icon">🐣</div><div class="info"><h3>Drag an Egg</h3><span class="role">HR</span><div class="peak">20k+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/CpaupMMVP">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
-  <div class="card game"><div class="icon">🔍</div><div class="info"><h3>Find the Anomaly</h3><span class="role">Moderator</span><div class="peak">20k+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/findtheanomaly">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
-  <div class="card game"><div class="icon">🐵</div><div class="info"><h3>Monkey Rivals</h3><span class="role">Assistant Manager</span><div class="peak">In development</div><div class="live"></div><div class="links"><a class="pill" href="https://discord.gg/monkeyrivals">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
-  <div class="card game"><div class="icon">🎤</div><div class="info"><h3>Headliners</h3><span class="role">Trial Moderator</span><div class="peak">800+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/5PDPuKFwq">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
-
-  <h2>Former</h2>
-  <div class="card game"><div class="icon">🌊</div><div class="info"><h3>Escape Tsunami For Brainrot</h3><span class="role old">Senior Moderator (former)</span><div class="peak">1M+ peak CCU</div><div class="live">Checking players…</div><div class="links"><a class="pill" href="https://discord.gg/escape-tsunami-for-brainrots-1457898509377343500">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a></div></div></div>
-
-  <h2>Message me</h2>
-  <div class="card">
-    <div class="dc">
-      <div class="av">K</div>
-      <div><b>KitKat</b><span>@kitkatchann</span></div>
-      <a class="msg" href="https://discord.com/users/986492656257482843">Message</a>
-    </div>
-    <p class="hint">Tap Message, then tap Message again on my Discord profile to open our DMs.</p>
-  </div>
+<header class="hero">
+<div class="hav">K</div>
+<h1>KitKat</h1>
+<div class="handle">@kitkatchann · Discord staff</div>
+<div class="badges"><span>Senior Moderator</span><span>HR</span><span>Moderator</span><span>Assistant Manager</span><span>Trial Moderator</span></div>
+<p class="lede">I moderate and help manage Discord servers for popular Roblox games, including communities with over 1M peak concurrent players.</p>
+<div class="cta"><a class="btn p" href="https://discord.com/users/986492656257482843">Message me</a><a class="btn" href="#servers">See servers</a></div>
+</header>
+<div class="stats">
+<div><b class="num" data-to="7">0</b><span>Servers staffed</span></div>
+<div><b class="num" data-to="6">0</b><span>Current roles</span></div>
+<div><b class="num" data-to="3">0</b><span>Games at 1M+ peak CCU</span></div>
+<div><b class="num" id="tm" data-to="0">—</b><span>Total Discord members</span></div>
+<div><b class="num" id="to" data-to="0">—</b><span>Online in Discord</span></div>
+<div><b class="num" id="tp" data-to="0">—</b><span>Playing now, all games</span></div>
+<div><b class="num" id="tv" data-to="0">—</b><span>Total game visits</span></div>
+<div><b class="num" id="tf" data-to="0">—</b><span>Total game favorites</span></div>
 </div>
-
+<div class="tabs" id="tabs" role="tablist"><button type="button" data-t="servers" class="on">Servers</button><button type="button" data-t="skills">Skills</button><button type="button" data-t="reviews">Reviews</button><button type="button" data-t="contact">Contact</button></div>
+<section class="pane on" id="servers"><div class="k">01</div><h2>Servers and games</h2><div class="ctl"><button class="btn" id="xa" type="button">Expand all</button></div><div class="grid" id="grid"></div></section>
+<section class="pane" id="skills"><div class="k">02</div><h2>Skills</h2>
+<div class="skills">
+<div class="card"><h3>Moderation</h3><p>Fair, consistent rule enforcement as Senior Moderator on games with 1M+ peak CCU.</p></div>
+<div class="card"><h3>Staff HR</h3><p>Supporting the staff team as HR at Drag an Egg.</p></div>
+<div class="card"><h3>Community management</h3><p>Assistant Manager at Monkey Rivals, helping run a community before launch.</p></div>
+<div class="card"><h3>Large communities</h3><p>Experience across communities of very different sizes, from games in development to 1M+ peak CCU.</p></div>
+</div>
+<h3 class="sub">Open to</h3>
+<div class="chips"><span>Moderator</span><span>Senior Moderator</span><span>Community Manager</span><span>Staff Manager</span><span>HR</span></div>
+</section>
+<section class="pane" id="reviews"><div class="k">03</div><h2>What people say</h2>
+<div class="card"><h3 style="margin:0 0 4px">No reviews yet</h3><p style="margin:0;color:var(--muted)">Worked with me? Message me on Discord and I will add your review here.</p></div></section>
+<section class="pane" id="contact"><div class="k">04</div><h2>Message me</h2>
+<div class="card"><div class="dc"><div class="hav">K</div><div><b>KitKat</b><span>@kitkatchann</span></div><a class="btn p" href="https://discord.com/users/986492656257482843">Message</a></div>
+<p class="hint">Tap Message, then tap Message again on my Discord profile to open our DMs.</p></div></section>
+<footer>© 2026 KitKat</footer>
+</div>
 <button class="fbb" id="fbo" type="button">Feedback</button>
 <form class="fbp" id="fb" hidden>
-  <div class="rate" id="rate"><button type="button" data-r="😞">😞</button><button type="button" data-r="😐">😐</button><button type="button" data-r="🙂">🙂</button><button type="button" data-r="😍">😍</button></div>
-  <textarea class="fld" name="message" placeholder="Share your feedback…" rows="4" maxlength="1500" required></textarea>
-  <input class="fld" name="name" placeholder="Your name (optional)" maxlength="60">
-  <input name="website" tabindex="-1" autocomplete="off" style="display:none">
-  <button class="msg" type="submit">Send</button>
-  <div class="hint" id="fbs"></div>
+<div class="rate" id="rate"><button type="button" data-r="😞">😞</button><button type="button" data-r="😐">😐</button><button type="button" data-r="🙂">🙂</button><button type="button" data-r="😍">😍</button></div>
+<textarea class="fld" name="message" placeholder="Share your feedback…" rows="4" maxlength="1500" required></textarea>
+<input class="fld" name="name" placeholder="Your name (optional)" maxlength="60">
+<input name="website" tabindex="-1" autocomplete="off" style="display:none">
+<button class="btn p" type="submit">Send</button>
+<div class="hint" id="fbs"></div>
 </form>
-
 <script>
-var cards=document.querySelectorAll(".game");
-fetch("/api/games").then(function(r){return r.json()}).then(function(list){
-  list.forEach(function(g,i){
-    var c=cards[i]; if(!c||!g) return;
-    if(g.icon){c.querySelector(".icon").innerHTML='<img alt="" src="'+g.icon+'">'}
-    if(typeof g.playing==="number"){
-      var l=c.querySelector(".live"); l.textContent="🟢 "+g.playing.toLocaleString()+" playing now"; l.className="live on";
-    }
-    if(g.url){var p=c.querySelector("[data-play]"); p.href=g.url; p.hidden=false}
-  });
-}).catch(function(){});
-fetch("/api/servers").then(function(r){return r.json()}).then(function(list){
-  list.forEach(function(s,i){
-    var c=cards[i]; if(!c||!s||typeof s.members!=="number") return;
-    var d=document.createElement("div");
-    d.style.cssText="font-size:14px;font-weight:500;color:#a8b0ff;margin-top:2px";
-    d.textContent="💬 "+s.members.toLocaleString()+" members"+(s.online?" · "+s.online.toLocaleString()+" online":"");
-    c.querySelector(".peak").after(d);
-  });
-}).catch(function(){});
-
+var DEMO=false;
+var G=[
+{n:"Break and Steal an Egg",r:"Senior Moderator",p:"1M+ peak CCU",d:"ilgames",e:"🥚"},
+{n:"Ride a Pet",r:"Senior Moderator",p:"1M+ peak CCU",d:"qRzxvrDxZ",e:"🐾"},
+{n:"Drag an Egg",r:"HR",p:"20k+ peak CCU",d:"CpaupMMVP",e:"🐣"},
+{n:"Find the Anomaly",r:"Moderator",p:"20k+ peak CCU",d:"findtheanomaly",e:"🔍"},
+{n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals",e:"🐵"},
+{n:"Headliners",r:"Trial Moderator",p:"800+ peak CCU",d:"5PDPuKFwq",e:"🎤"},
+{n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",e:"🌊",old:1}
+];
+var SG=[{playing:78412,visits:3217000000,favs:2840000},{playing:52097,visits:1980000000,favs:1610000},{playing:3251,visits:84000000,favs:210000},{playing:2876,visits:61000000,favs:150000},null,{playing:312,visits:1200000,favs:9000},{playing:41780,visits:2540000000,favs:2200000}];
+var SS=[{members:48210,online:6432},{members:36905,online:4118},{members:9844,online:1203},{members:7120,online:842},{members:1560,online:210},{members:940,online:118},{members:61330,online:7905}];
+var grid=document.getElementById("grid"),entered=false;
+grid.innerHTML=G.map(function(g){return '<div class="card game'+(g.old?' old':'')+'"><div class="icon">'+g.e+'</div><div class="info"><h3>'+g.n+'</h3><span class="role">'+g.r+'</span><div class="peak">'+g.p+'</div><div class="mem"></div><div class="live"></div><div class="links"><a class="pill" href="https://discord.gg/'+g.d+'">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a><button class="pill tg" type="button" aria-expanded="false">Details</button></div></div><div class="det"><div><div class="dg"><div><b data-k="v">—</b><span>Total visits</span></div><div><b data-k="f">—</b><span>Favorites</span></div><div><b data-k="pl">—</b><span>Playing now</span></div><div><b data-k="m">—</b><span>Discord members</span></div><div><b data-k="o">—</b><span>Online now</span></div><div><b>'+g.p+'</b><span>Peak CCU</span></div></div></div></div></div>'}).join("");
+var cards=grid.children;
+var NF=new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1});
+function fmt(v){return v>=100000?NF.format(v):v.toLocaleString()}
+function countTo(e,v){var t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1),q=1-Math.pow(1-p,3);e.textContent=fmt(Math.round(v*q));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function setT(id,v){if(!v)return;var e=document.getElementById(id);e.dataset.to=v;if(entered)countTo(e,v)}
+function dk(c,k,v){var e=c.querySelector('[data-k="'+k+'"]');if(e)e.textContent=v}
+function applyG(l){var sp=0,sv=0,sf=0;l.forEach(function(g,i){var c=cards[i];if(!c||!g)return;
+if(g.icon)c.querySelector(".icon").innerHTML='<img alt="" src="'+g.icon+'">';
+if(typeof g.playing==="number"){c.querySelector(".live").textContent="🟢 "+g.playing.toLocaleString()+" playing now";dk(c,"pl",g.playing.toLocaleString());sp+=g.playing}
+if(typeof g.visits==="number"){dk(c,"v",fmt(g.visits));sv+=g.visits}
+if(typeof g.favs==="number"){dk(c,"f",fmt(g.favs));sf+=g.favs}
+if(g.url){var p=c.querySelector("[data-play]");p.href=g.url;p.hidden=false}});
+setT("tp",sp);setT("tv",sv);setT("tf",sf)}
+function applyS(l){var sm=0,so=0;l.forEach(function(s,i){var c=cards[i];if(!c||!s||typeof s.members!=="number")return;sm+=s.members;so+=s.online||0;
+c.querySelector(".mem").textContent="💬 "+s.members.toLocaleString()+" members"+(s.online?" · "+s.online.toLocaleString()+" online":"");
+dk(c,"m",s.members.toLocaleString());dk(c,"o",(s.online||0).toLocaleString())});
+setT("tm",sm);setT("to",so)}
+function demo(){document.getElementById("demo").hidden=false}
+fetch("/api/games").then(function(r){return r.json()}).then(function(l){if(!l||!l.length)throw 0;applyG(l)}).catch(function(){if(DEMO){applyG(SG);demo()}});
+fetch("/api/servers").then(function(r){return r.json()}).then(function(l){if(!l||!l.length)throw 0;applyS(l)}).catch(function(){if(DEMO){applyS(SS);demo()}});
+var ac=null,tm=null,mu=document.getElementById("mu");
+function synth(){try{ac=new (window.AudioContext||window.webkitAudioContext)();var out=ac.createGain();out.gain.value=.05;out.connect(ac.destination);
+var ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],n=0;
+tm=setInterval(function(){var c=ch[Math.floor(n/6)%4],f=c[n%3]*(n%6>2?2:1);n++;
+var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type="triangle";o.frequency.value=f;
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.9);
+o.connect(g);g.connect(out);o.start();o.stop(t+1)},320)}catch(e){mu.hidden=true}}
+var au=new Audio("kiravale-medieval-music-593694.mp3"),mode="";au.loop=true;au.volume=.6;
+function music(){au.play().then(function(){mode="file"}).catch(function(){mode="synth";synth()})}
+mu.addEventListener("click",function(){if(mode==="file"){if(au.paused){au.play();mu.textContent="♪ music on"}else{au.pause();mu.textContent="♪ music off"}return}if(!ac)return;if(ac.state==="running"){ac.suspend();mu.textContent="♪ music off"}else{ac.resume();mu.textContent="♪ music on"}});
+document.getElementById("enter").addEventListener("click",function(){
+var el=this;el.classList.add("go");setTimeout(function(){el.remove()},600);entered=true;music();
+document.querySelectorAll(".num").forEach(function(e){var v=+e.dataset.to;if(v)countTo(e,v)})});
 var fbo=document.getElementById("fbo"),fb=document.getElementById("fb"),fbs=document.getElementById("fbs"),rate="";
 fbo.addEventListener("click",function(){fb.hidden=!fb.hidden});
-document.getElementById("rate").addEventListener("click",function(e){
-  var t=e.target.closest("button"); if(!t) return;
-  rate=t.getAttribute("data-r");
-  this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===t)});
-});
-fb.addEventListener("submit",function(e){
-  e.preventDefault();
-  var b=fb.querySelector(".msg");
-  b.disabled=true; fbs.textContent="Sending…";
-  fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:fb.elements.name.value,message:(rate?rate+" ":"")+fb.elements.message.value,website:fb.elements.website.value})})
-  .then(function(r){if(!r.ok)throw 0;fb.reset();rate="";document.querySelectorAll("#rate button").forEach(function(x){x.classList.remove("on")});fbs.textContent="Sent, thank you!";setTimeout(function(){fb.hidden=true;fbs.textContent=""},1500)})
-  .catch(function(){fbs.textContent="Couldn't send. Try again."})
-  .then(function(){b.disabled=false});
-});
-</script>
-</body>
-</html>
+document.getElementById("rate").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;rate=t.getAttribute("data-r");this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===t)})});
+fb.addEventListener("submit",function(e){e.preventDefault();var b=fb.querySelector(".btn");b.disabled=true;fbs.textContent="Sending…";
+fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:fb.elements.name.value,message:(rate?rate+" ":"")+fb.elements.message.value,website:fb.elements.website.value})})
+.then(function(r){if(!r.ok)throw 0;fb.reset();rate="";document.querySelectorAll("#rate button").forEach(function(x){x.classList.remove("on")});fbs.textContent="Sent, thank you!";setTimeout(function(){fb.hidden=true;fbs.textContent=""},1500)})
+.catch(function(){fbs.textContent="Couldn’t send. Try again."}).then(function(){b.disabled=false})});
+grid.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;var c=b.closest(".card");var o=c.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Hide details":"Details"});
+var xa=document.getElementById("xa");
+xa.addEventListener("click",function(){var all=xa.dataset.o!=="1";xa.dataset.o=all?"1":"";xa.textContent=all?"Collapse all":"Expand all";
+[].forEach.call(cards,function(c){c.classList.toggle("open",all);var b=c.querySelector(".tg");b.textContent=all?"Hide details":"Details";b.setAttribute("aria-expanded",all)})});
+var tabs=document.getElementById("tabs");
+function showTab(id,scroll){var ok=false;document.querySelectorAll(".pane").forEach(function(p){var on=p.id===id;if(on)ok=true;p.classList.toggle("on",on)});if(!ok)return;
+tabs.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t===id)});
+if(scroll)tabs.scrollIntoView({behavior:"smooth",block:"start"})}
+tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;showTab(b.dataset

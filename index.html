@@ -201,6 +201,4 @@ tabs.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.da
 if(scroll)tabs.scrollIntoView({behavior:"smooth",block:"start"})}
 tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;showTab(b.dataset.t, true);
 });
-</script>
-</body>
-</html>
+

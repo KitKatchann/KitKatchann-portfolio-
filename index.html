@@ -199,4 +199,8 @@ var tabs=document.getElementById("tabs");
 function showTab(id,scroll){var ok=false;document.querySelectorAll(".pane").forEach(function(p){var on=p.id===id;if(on)ok=true;p.classList.toggle("on",on)});if(!ok)return;
 tabs.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t===id)});
 if(scroll)tabs.scrollIntoView({behavior:"smooth",block:"start"})}
-tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;showTab(b.dataset
+tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;showTab(b.dataset.t, true);
+});
+</script>
+</body>
+</html>

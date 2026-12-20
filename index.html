@@ -202,6 +202,10 @@ if(scroll)tabs.scrollIntoView({behavior:"smooth",block:"start"})}
 tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;showTab(b.dataset.t,true);try{history.replaceState(null,"","#"+b.dataset.t)}catch(x){}});
 window.addEventListener("hashchange",function(){showTab(location.hash.slice(1),true)});
 if(location.hash)showTab(location.hash.slice(1),false);
+fetch("https://api.lanyard.rest/v1/users/986492656257482843").then(function(r){return r.json()}).then(function(j){
+if(!j.success)return;var u=j.data.discord_user;if(!u||!u.avatar)return;
+var src="https://cdn.discordapp.com/avatars/"+u.id+"/"+u.avatar+"."+(u.avatar.indexOf("a_")===0?"gif":"png")+"?size=256";
+document.querySelectorAll(".hav").forEach(function(h){h.textContent="";var i=new Image();i.alt="";i.src=src;i.style.cssText="width:100%;height:100%;border-radius:50%;object-fit:cover";h.appendChild(i)})
+}).catch(function(){});
 </script></body></html>
-
 

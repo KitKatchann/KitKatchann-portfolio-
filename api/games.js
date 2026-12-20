@@ -1,18 +1,23 @@
 const crypto = require("crypto");
 
-const GAMES = [
-  "Break and Steal an Egg",
-  "Ride a Pet",
-  "Drag an Egg",
-  "Find the Anomaly",
+const ENTRIES = [
+  { place: "114326934417838" },
+  { place: "124216119978534" },
+  { place: "129522611302751" },
+  { search: "Find the Anomaly" },
   null,
-  "Headliners",
-  "Escape Tsunami For Brainrot"
+  { place: "111516271682005" },
+  { place: "131623223084840" }
 ];
 
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
 
-async function findGame(name) {
+async function universeOf(place) {
+  const j = await (await fetch("https://apis.roblox.com/universes/v1/places/" + place + "/universe")).json();
+  return j.universeId ? String(j.universeId) : null;
+}
+
+async function searchGame(name) {
   const url =
     "https://apis.roblox.com/search-api/omni-search?searchQuery=" +
     encodeURIComponent(name) +
@@ -25,38 +30,52 @@ async function findGame(name) {
   let m = list.filter((c) => norm(c.name) === n);
   if (!m.length) m = list.filter((c) => norm(c.name).includes(n) || n.includes(norm(c.name)));
   m.sort((a, b) => (b.playerCount || 0) - (a.playerCount || 0));
-  return m[0] || null;
+  return m[0] ? String(m[0].universeId) : null;
+}
+
+async function idFor(e) {
+  if (!e) return null;
+  try {
+    if (e.place) return await universeOf(e.place);
+  } catch (x) {}
+  try {
+    if (e.search) return await searchGame(e.search);
+  } catch (x) {}
+  return null;
 }
 
 module.exports = async (req, res) => {
   try {
-        const found = await Promise.all(GAMES.map((n) => (n ? findGame(n).catch(() => null) : null)));
-    const ids = found.filter(Boolean).map((g) => g.universeId);
-    let live = {};
-    let icons = {};
-    if (ids.length) {
-      try {
-        const r = await (await fetch("https://games.roblox.com/v1/games?universeIds=" + ids.join(","))).json();
-        (r.data || []).forEach((d) => (live[d.id] = d.playing));
-      } catch (e) {}
-      try {
-        const t = await (await fetch(
-          "https://thumbnails.roblox.com/v1/games/icons?universeIds=" + ids.join(",") +
-          "&size=150x150&format=Png&returnPolicy=PlaceHolder"
-        )).json();
-        (t.data || []).forEach((d) => (icons[d.targetId] = d.imageUrl));
-      } catch (e) {}
-    }
-    const out = found.map((g) =>
-      g
-        ? {
-            name: g.name,
-            playing: typeof live[g.universeId] === "number" ? live[g.universeId] : g.playerCount,
-            icon: icons[g.universeId] || null,
-            url: g.rootPlaceId ? "https://www.roblox.com/games/" + g.rootPlaceId : null
-          }
-        : null
-    );
+    const uids = await Promise.all(ENTRIES.map(idFor));
+    const ids = [...new Set(uids.filter(Boolean))];
+    if (!ids.length) return res.status(200).json([]);
+
+    const byId = {};
+    const icons = {};
+    try {
+      const r = await (await fetch("https://games.roblox.com/v1/games?universeIds=" + ids.join(","))).json();
+      (r.data || []).forEach((d) => (byId[String(d.id)] = d));
+    } catch (e) {}
+    try {
+      const t = await (await fetch(
+        "https://thumbnails.roblox.com/v1/games/icons?universeIds=" + ids.join(",") +
+        "&size=150x150&format=Png&returnPolicy=PlaceHolder"
+      )).json();
+      (t.data || []).forEach((d) => (icons[String(d.targetId)] = d.imageUrl));
+    } catch (e) {}
+
+    const out = uids.map((u) => {
+      const d = u && byId[u];
+      if (!d) return null;
+      return {
+        name: d.name,
+        playing: typeof d.playing === "number" ? d.playing : null,
+        visits: typeof d.visits === "number" ? d.visits : null,
+        favs: typeof d.favoritedCount === "number" ? d.favoritedCount : null,
+        icon: icons[u] || null,
+        url: d.rootPlaceId ? "https://www.roblox.com/games/" + d.rootPlaceId : null
+      };
+    });
     res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
     res.status(200).json(out);
   } catch (e) {

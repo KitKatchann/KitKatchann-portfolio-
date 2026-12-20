@@ -77,6 +77,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
 .pane{display:none;margin-top:28px}
 .pane.on{display:block;animation:fi .3s ease}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.can{margin-top:40px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-align:center}.can b{display:block;margin-bottom:10px}.can .chips{justify-content:center}
 </style></head><body>
 <div class="bg"></div>
 <div id="enter"><div><div class="ek">portfolio</div><div class="en">KitKat</div><p>click anywhere to enter ♪</p></div></div>
@@ -118,23 +119,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
 <section class="pane" id="contact"><div class="k">04</div><h2>Message me</h2>
 <div class="card"><div class="dc"><div class="hav">K</div><div><b>KitKat</b><span>@kitkatchann</span></div><a class="btn p" href="https://discord.com/users/986492656257482843">Message</a></div>
 <p class="hint">Tap Message, then tap Message again on my Discord profile to open our DMs.</p></div></section>
+<div class="can"><b>What I can do</b><div class="chips"><span>Hire and train new staff</span><span>Set up roles, bots, channels and more</span><span>Help manage your server</span><span>Enforce the rules across the entire server</span></div></div>
 <footer>© 2026 KitKat</footer>
 </div>
 <script>
 var DEMO=false;
 var G=[
-{n:"Break and Steal an Egg",r:"Senior Moderator",p:"1M+ peak CCU",d:"ilgames",e:"🥚"},
-{n:"Ride a Pet",r:"Senior Moderator",p:"1M+ peak CCU",d:"qRzxvrDxZ",e:"🐾"},
-{n:"Drag an Egg",r:"HR",p:"20k+ peak CCU",d:"CpaupMMVP",e:"🐣"},
-{n:"Find the Anomaly",r:"Moderator",p:"20k+ peak CCU",d:"findtheanomaly",e:"🔍"},
-{n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals",e:"🐵"},
-{n:"Headliners",r:"Trial Moderator",p:"800+ peak CCU",d:"5PDPuKFwq",e:"🎤"},
-{n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",e:"🌊",old:1}
+{n:"Break and Steal an Egg",r:"Senior Moderator",p:"1M+ peak CCU",d:"ilgames"},
+{n:"Ride a Pet",r:"Senior Moderator",p:"1M+ peak CCU",d:"qRzxvrDxZ"},
+{n:"Drag an Egg",r:"HR",p:"20k+ peak CCU",d:"CpaupMMVP"},
+{n:"Find the Anomaly",r:"Moderator",p:"20k+ peak CCU",d:"findtheanomaly"},
+{n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals"},
+{n:"Headliners",r:"Trial Moderator",p:"800+ peak CCU",d:"5PDPuKFwq"},
+{n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1}
 ];
 var SG=[{playing:78412,visits:3217000000,favs:2840000},{playing:52097,visits:1980000000,favs:1610000},{playing:3251,visits:84000000,favs:210000},{playing:2876,visits:61000000,favs:150000},null,{playing:312,visits:1200000,favs:9000},{playing:41780,visits:2540000000,favs:2200000}];
 var SS=[{members:48210,online:6432},{members:36905,online:4118},{members:9844,online:1203},{members:7120,online:842},{members:1560,online:210},{members:940,online:118},{members:61330,online:7905}];
 var grid=document.getElementById("grid"),entered=false;
-grid.innerHTML=G.map(function(g){return '<div class="card game'+(g.old?' old':'')+'"><div class="icon">'+g.e+'</div><div class="info"><h3>'+g.n+'</h3><span class="role">'+g.r+'</span><div class="peak">'+g.p+'</div><div class="mem"></div><div class="live"></div><div class="links"><a class="pill" href="https://discord.gg/'+g.d+'">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a><button class="pill tg" type="button" aria-expanded="false">Details</button></div></div><div class="det"><div><div class="dg"><div><b data-k="v">—</b><span>Total visits</span></div><div><b data-k="f">—</b><span>Favorites</span></div><div><b data-k="pl">—</b><span>Playing now</span></div><div><b data-k="m">—</b><span>Discord members</span></div><div><b data-k="o">—</b><span>Online now</span></div><div><b>'+g.p+'</b><span>Peak CCU</span></div></div></div></div></div>'}).join("");
+grid.innerHTML=G.map(function(g){return '<div class="card game'+(g.old?' old':'')+'"><div class="icon">'+g.n.charAt(0)+'</div><div class="info"><h3>'+g.n+'</h3><span class="role">'+g.r+'</span><div class="peak">'+g.p+'</div><div class="mem"></div><div class="live"></div><div class="links"><a class="pill" href="https://discord.gg/'+g.d+'">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a><button class="pill tg" type="button" aria-expanded="false">Details</button></div></div><div class="det"><div><div class="dg"><div><b data-k="v">—</b><span>Total visits</span></div><div><b data-k="f">—</b><span>Favorites</span></div><div><b data-k="pl">—</b><span>Playing now</span></div><div><b data-k="m">—</b><span>Discord members</span></div><div><b data-k="o">—</b><span>Online now</span></div><div><b>'+g.p+'</b><span>Peak CCU</span></div></div></div></div></div>'}).join("");
 var cards=grid.children;
 var NF=new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1});
 function fmt(v){return v>=100000?NF.format(v):v.toLocaleString()}
@@ -143,13 +145,13 @@ function setT(id,v){if(!v)return;var e=document.getElementById(id);e.dataset.to=
 function dk(c,k,v){var e=c.querySelector('[data-k="'+k+'"]');if(e)e.textContent=v}
 function applyG(l){var sp=0,sv=0,sf=0;l.forEach(function(g,i){var c=cards[i];if(!c||!g)return;
 if(g.icon)c.querySelector(".icon").innerHTML='<img alt="" src="'+g.icon+'">';
-if(typeof g.playing==="number"){c.querySelector(".live").textContent="🟢 "+g.playing.toLocaleString()+" playing now";dk(c,"pl",g.playing.toLocaleString());sp+=g.playing}
+if(typeof g.playing==="number"){c.querySelector(".live").textContent=g.playing.toLocaleString()+" playing now";dk(c,"pl",g.playing.toLocaleString());sp+=g.playing}
 if(typeof g.visits==="number"){dk(c,"v",fmt(g.visits));sv+=g.visits}
 if(typeof g.favs==="number"){dk(c,"f",fmt(g.favs));sf+=g.favs}
 if(g.url){var p=c.querySelector("[data-play]");p.href=g.url;p.hidden=false}});
 setT("tp",sp);setT("tv",sv);setT("tf",sf)}
 function applyS(l){var sm=0,so=0;l.forEach(function(s,i){var c=cards[i];if(!c||!s||typeof s.members!=="number")return;sm+=s.members;so+=s.online||0;
-c.querySelector(".mem").textContent="💬 "+s.members.toLocaleString()+" members"+(s.online?" · "+s.online.toLocaleString()+" online":"");
+c.querySelector(".mem").textContent=s.members.toLocaleString()+" members"+(s.online?" · "+s.online.toLocaleString()+" online":"");
 dk(c,"m",s.members.toLocaleString());dk(c,"o",(s.online||0).toLocaleString())});
 setT("tm",sm);setT("to",so)}
 function demo(){document.getElementById("demo").hidden=false}

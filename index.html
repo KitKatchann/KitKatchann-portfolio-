@@ -164,7 +164,7 @@ setT("tm",sm);setT("to",so)}
 function demo(){document.getElementById("demo").hidden=false}
 fetch("/api/games").then(function(r){return r.json()}).then(function(l){if(!l||!l.length)throw 0;applyG(l)}).catch(function(){if(DEMO){applyG(SG);demo()}});
 fetch("/api/servers").then(function(r){return r.json()}).then(function(l){if(!l||!l.length)throw 0;applyS(l)}).catch(function(){if(DEMO){applyS(SS);demo()}});
-fetch("/api/reviews").then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
+fetch("/api/feedbacks").then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
 document.getElementById("revs").replaceChildren.apply(document.getElementById("revs"),l.map(function(v){
 var d=document.createElement("div"),q=document.createElement("q"),s=document.createElement("small");
 d.className="card";q.textContent=v.text;s.textContent=v.name;d.append(q,s);return d}))}).catch(function(){});

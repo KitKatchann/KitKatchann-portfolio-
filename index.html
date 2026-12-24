@@ -42,7 +42,7 @@ h2{font:var(--hw) 26px/1.2 var(--head);margin:2px 0 18px;letter-spacing:var(--ls
 .pill{font:500 13px var(--font);text-decoration:none;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:8px;padding:5px 14px}
 .pill.b{background:var(--ink);color:#000;border-color:var(--ink)}
 .skills h3{margin:0 0 4px;font:600 17px var(--head)}.skills p{margin:0;color:var(--muted);font-size:15px}
-.rev q{display:block;quotes:none;font-size:16px;margin-bottom:10px}.rev small{color:var(--muted)}
+.rev q{display:block;quotes:none;font-size:16px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}.rev small{color:var(--muted)}
 .smp{font-style:normal;font-size:11px;border:1px dashed var(--muted);border-radius:6px;padding:0 6px;color:var(--muted);margin-left:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .dc{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -88,13 +88,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
 <div class="hav">K</div>
 <h1>KitKat</h1>
 <div class="handle">@kitkatchann · Discord staff</div>
-<div class="badges"><span>Senior Moderator</span><span>HR</span><span>Moderator</span><span>Assistant Manager</span><span>Trial Moderator</span></div>
+<div class="badges"><span>Senior Moderator</span><span>In-Game Moderator</span><span>Server Developer</span><span>Moderator</span><span>Assistant Manager</span><span>Trial Moderator</span></div>
 <p class="lede">I moderate and help manage Discord servers for popular Roblox games, including communities with over 1M peak concurrent players.</p>
 <div class="cta"><a class="btn p" href="https://discord.com/users/986492656257482843">Message me</a><a class="btn" href="#servers">See servers</a></div>
 </header>
 <div class="stats">
-<div><b class="num" data-to="7">0</b><span>Servers staffed</span></div>
-<div><b class="num" data-to="6">0</b><span>Current roles</span></div>
+<div><b class="num" data-to="9">0</b><span>Servers staffed</span></div>
+<div><b class="num" data-to="8">0</b><span>Current roles</span></div>
 <div><b class="num" data-to="3">0</b><span>Games at 1M+ peak CCU</span></div>
 <div><b class="num" id="tm" data-to="0">—</b><span>Total Discord members</span></div>
 <div><b class="num" id="to" data-to="0">—</b><span>Online in Discord</span></div>
@@ -107,7 +107,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
 <section class="pane" id="skills"><div class="k">02</div><h2>Skills</h2>
 <div class="skills">
 <div class="card"><h3>Moderation</h3><p>Fair, consistent rule enforcement as Senior Moderator on games with 1M+ peak CCU.</p></div>
-<div class="card"><h3>Staff HR</h3><p>Supporting the staff team as HR at Drag an Egg.</p></div>
+<div class="card"><h3>Server development</h3><p>Server Developer at Drag an Egg.</p></div>
 <div class="card"><h3>Community management</h3><p>Assistant Manager at Monkey Rivals, helping run a community before launch.</p></div>
 <div class="card"><h3>Large communities</h3><p>Experience across communities of very different sizes, from games in development to 1M+ peak CCU.</p></div>
 </div>
@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
 <div class="chips"><span>Moderator</span><span>Senior Moderator</span><span>Community Manager</span><span>Staff Manager</span><span>HR</span></div>
 </section>
 <section class="pane" id="reviews"><div class="k">03</div><h2>What people say</h2>
-<div class="card"><h3 style="margin:0 0 4px">No reviews yet</h3><p style="margin:0;color:var(--muted)">Worked with me? Message me on Discord and I will add your review here.</p></div></section>
+<div class="rev" id="revs"><div class="card"><h3 style="margin:0 0 4px">No reviews yet</h3><p style="margin:0;color:var(--muted)">Worked with me? Message me on Discord and I will add your review here.</p></div></div></section>
 <section class="pane" id="contact"><div class="k">04</div><h2>Message me</h2>
 <div class="card"><div class="dc"><div class="hav">K</div><div><b>KitKat</b><span>@kitkatchann</span></div><a class="btn p" href="https://discord.com/users/986492656257482843">Message</a></div>
 <p class="hint">Tap Message, then tap Message again on my Discord profile to open our DMs.</p></div></section>
@@ -124,20 +124,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
 </div>
 <script>
 var DEMO=false;
+/* Order must match CODES in api/server.js */
 var G=[
-{n:"Break and Steal an Egg",r:"Senior Moderator",p:"1M+ peak CCU",d:"ilgames"},
+{n:"Break and Steal an Egg",r:"Senior Moderator & In-Game Moderator",p:"1M+ peak CCU",d:"ilgames"},
 {n:"Ride a Pet",r:"Senior Moderator",p:"1M+ peak CCU",d:"qRzxvrDxZ"},
-{n:"Drag an Egg",r:"HR",p:"20k+ peak CCU",d:"CpaupMMVP"},
+{n:"Drag an Egg",r:"Server Developer",p:"20k+ peak CCU",d:"CpaupMMVP"},
 {n:"Find the Anomaly",r:"Moderator",p:"20k+ peak CCU",d:"findtheanomaly"},
 {n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals"},
 {n:"Headliners",r:"Trial Moderator",p:"800+ peak CCU",d:"5PDPuKFwq"},
-{n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1}
+{n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
+{n:"Ascension Hero",r:"Moderator",p:"In development",d:"ascensionhero",si:1},
+{n:"Blade Run",r:"Moderator",p:"In development",d:"bladerun",si:1}
 ];
 var SG=[{playing:78412,visits:3217000000,favs:2840000},{playing:52097,visits:1980000000,favs:1610000},{playing:3251,visits:84000000,favs:210000},{playing:2876,visits:61000000,favs:150000},null,{playing:312,visits:1200000,favs:9000},{playing:41780,visits:2540000000,favs:2200000}];
 var SS=[{members:48210,online:6432},{members:36905,online:4118},{members:9844,online:1203},{members:7120,online:842},{members:1560,online:210},{members:940,online:118},{members:61330,online:7905}];
 var grid=document.getElementById("grid"),entered=false;
-grid.innerHTML=G.map(function(g){return '<div class="card game'+(g.old?' old':'')+'"><div class="icon">'+g.n.charAt(0)+'</div><div class="info"><h3>'+g.n+'</h3><span class="role">'+g.r+'</span><div class="peak">'+g.p+'</div><div class="mem"></div><div class="live"></div><div class="links"><a class="pill" href="https://discord.gg/'+g.d+'">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a><button class="pill tg" type="button" aria-expanded="false">Details</button></div></div><div class="det"><div><div class="dg"><div><b data-k="v">—</b><span>Total visits</span></div><div><b data-k="f">—</b><span>Favorites</span></div><div><b data-k="pl">—</b><span>Playing now</span></div><div><b data-k="m">—</b><span>Discord members</span></div><div><b data-k="o">—</b><span>Online now</span></div><div><b>'+g.p+'</b><span>Peak CCU</span></div></div></div></div></div>'}).join("");
-var cards=grid.children;
+grid.innerHTML=G.map(function(g){return '<div class="card game'+(g.old?' old':'')+'"><div class="icon">'+g.n.charAt(0)+'</div><div class="info"><h3>'+g.n+'</h3><span class="role">'+g.r+'</span><div class="peak">'+g.p+'</div><div class="mem"></div><div class="live"></div><div class="links"><a class="pill" href="https://discord.gg/'+g.d+'">Join Discord</a><a class="pill b" data-play hidden>Play on Roblox</a><button class="pill tg" type="button" aria-expanded="false">Details</button></div></div><div class="det"><div><div class="dg"><div><b data-k="v">—</b><span>Total visits</span></div><div><b data-k="f">—</b><span>Favorites</span></div><div><b data-k="pl">—</b><span>Playing now</span></div><div><b data-k="m">—</b><span>Discord members</span></div><div><b data-k="o">—</b><span>Online now</span></div><div><b>'+(g.p||'—')+'</b><span>Peak CCU</span></div></div></div></div></div>'}).join("");
+var cards=[].slice.call(grid.children);
+G.forEach(function(g,i){if(g.old)grid.appendChild(cards[i])});
 var NF=new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1});
 function fmt(v){return v>=100000?NF.format(v):v.toLocaleString()}
 function countTo(e,v){var t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1),q=1-Math.pow(1-p,3);e.textContent=fmt(Math.round(v*q));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
@@ -150,13 +154,19 @@ if(typeof g.visits==="number"){dk(c,"v",fmt(g.visits));sv+=g.visits}
 if(typeof g.favs==="number"){dk(c,"f",fmt(g.favs));sf+=g.favs}
 if(g.url){var p=c.querySelector("[data-play]");p.href=g.url;p.hidden=false}});
 setT("tp",sp);setT("tv",sv);setT("tf",sf)}
-function applyS(l){var sm=0,so=0;l.forEach(function(s,i){var c=cards[i];if(!c||!s||typeof s.members!=="number")return;sm+=s.members;so+=s.online||0;
+function applyS(l){var sm=0,so=0;l.forEach(function(s,i){var c=cards[i];if(!c||!s)return;
+if(G[i]&&G[i].si&&s.icon)c.querySelector(".icon").innerHTML='<img alt="" src="'+s.icon+'">';
+if(typeof s.members!=="number")return;sm+=s.members;so+=s.online||0;
 c.querySelector(".mem").textContent=s.members.toLocaleString()+" members"+(s.online?" · "+s.online.toLocaleString()+" online":"");
 dk(c,"m",s.members.toLocaleString());dk(c,"o",(s.online||0).toLocaleString())});
 setT("tm",sm);setT("to",so)}
 function demo(){document.getElementById("demo").hidden=false}
 fetch("/api/games").then(function(r){return r.json()}).then(function(l){if(!l||!l.length)throw 0;applyG(l)}).catch(function(){if(DEMO){applyG(SG);demo()}});
 fetch("/api/servers").then(function(r){return r.json()}).then(function(l){if(!l||!l.length)throw 0;applyS(l)}).catch(function(){if(DEMO){applyS(SS);demo()}});
+fetch("/api/reviews").then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
+document.getElementById("revs").replaceChildren.apply(document.getElementById("revs"),l.map(function(v){
+var d=document.createElement("div"),q=document.createElement("q"),s=document.createElement("small");
+d.className="card";q.textContent=v.text;s.textContent=v.name;d.append(q,s);return d}))}).catch(function(){});
 var ac=null,tm=null,mu=document.getElementById("mu");
 function synth(){try{ac=new (window.AudioContext||window.webkitAudioContext)();var out=ac.createGain();out.gain.value=.05;out.connect(ac.destination);
 var ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],n=0;
@@ -173,7 +183,7 @@ document.querySelectorAll(".num").forEach(function(e){var v=+e.dataset.to;if(v)c
 grid.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;var c=b.closest(".card");var o=c.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Hide details":"Details"});
 var xa=document.getElementById("xa");
 xa.addEventListener("click",function(){var all=xa.dataset.o!=="1";xa.dataset.o=all?"1":"";xa.textContent=all?"Collapse all":"Expand all";
-[].forEach.call(cards,function(c){c.classList.toggle("open",all);var b=c.querySelector(".tg");b.textContent=all?"Hide details":"Details";b.setAttribute("aria-expanded",all)})});
+cards.forEach(function(c){c.classList.toggle("open",all);var b=c.querySelector(".tg");b.textContent=all?"Hide details":"Details";b.setAttribute("aria-expanded",all)})});
 var tabs=document.getElementById("tabs");
 function showTab(id,scroll){var ok=false;document.querySelectorAll(".pane").forEach(function(p){var on=p.id===id;if(on)ok=true;p.classList.toggle("on",on)});if(!ok)return;
 tabs.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t===id)});

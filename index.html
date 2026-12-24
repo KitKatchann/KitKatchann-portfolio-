@@ -131,7 +131,6 @@ var G=[
 {n:"Drag an Egg",r:"Server Developer",p:"20k+ peak CCU",d:"CpaupMMVP"},
 {n:"Find the Anomaly",r:"Moderator",p:"20k+ peak CCU",d:"findtheanomaly"},
 {n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals",si:1},
-  
 {n:"Headliners",r:"Trial Moderator",p:"800+ peak CCU",d:"5PDPuKFwq"},
 {n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
 {n:"Ascension Hero",r:"Moderator",p:"In development",d:"ascensionhero",si:1},
@@ -167,7 +166,7 @@ fetch("/api/servers").then(function(r){return r.json()}).then(function(l){if(!l|
 fetch("/api/feedbacks").then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
 document.getElementById("revs").replaceChildren.apply(document.getElementById("revs"),l.map(function(v){
 var d=document.createElement("div"),q=document.createElement("q"),s=document.createElement("small");
-d.className="card";q.textContent=v.text;s.textContent=v.name;d.append(q,s);return d}))}).catch(function(){});
+d.className="card";q.textContent=v.text;s.textContent=v.name;var p=new Image(32,32);p.alt="";p.src=v.avatar;p.style.cssText="border-radius:50%;vertical-align:middle;margin-right:8px";d.append(q,p,s);return d}))}).catch(function(){});
 var ac=null,tm=null,mu=document.getElementById("mu");
 function synth(){try{ac=new (window.AudioContext||window.webkitAudioContext)();var out=ac.createGain();out.gain.value=.05;out.connect(ac.destination);
 var ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],n=0;

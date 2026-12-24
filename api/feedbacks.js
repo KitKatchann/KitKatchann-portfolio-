@@ -10,6 +10,9 @@ module.exports = async (req, res) => {
       .filter(m => !m.author.bot && (m.type === 0 || m.type === 19) && m.content.trim())
       .map(m => ({
         name: m.author.global_name || m.author.username,
+                avatar: m.author.avatar
+          ? `https://cdn.discordapp.com/avatars/${m.author.id}/${m.author.avatar}.png?size=64`
+          : 'https://cdn.discordapp.com/embed/avatars/0.png',
         text: m.content.slice(0, 600),
         date: m.timestamp
       }));

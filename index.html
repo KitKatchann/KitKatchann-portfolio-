@@ -166,7 +166,7 @@ fetch("/api/servers").then(function(r){return r.json()}).then(function(l){if(!l|
 fetch("/api/feedbacks").then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
 document.getElementById("revs").replaceChildren.apply(document.getElementById("revs"),l.map(function(v){
 var d=document.createElement("div"),q=document.createElement("q"),s=document.createElement("small");
-d.className="card";q.textContent=v.text;s.textContent=v.name;var p=new Image(32,32);p.alt="";p.src=v.avatar;p.style.cssText="border-radius:50%;vertical-align:middle;margin-right:8px";var a=document.createElement("a");var m=/Android|iPhone|iPad/i.test(navigator.userAgent);a.href=(m?"discord://-/users/":"https://discord.com/users/")+v.id;if(!m)a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",v.name+" on Discord");a.appendChild(p);d.append(q,a,s);return d}))}).catch(function(){});
+d.className="card";q.textContent=v.text;s.textContent=v.name;var p=new Image(32,32);p.alt="";p.src=v.avatar;p.style.cssText="border-radius:50%;vertical-align:middle;margin-right:8px";var a=document.createElement("a");a.href="https://discord.com/users/"+v.id;a.rel="noopener";a.setAttribute("aria-label",v.name+" on Discord");a.appendChild(p);d.append(q,a,s);return d}))}).catch(function(){});
 var ac=null,tm=null,mu=document.getElementById("mu");
 function synth(){try{ac=new (window.AudioContext||window.webkitAudioContext)();var out=ac.createGain();out.gain.value=.05;out.connect(ac.destination);
 var ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],n=0;

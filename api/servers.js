@@ -5,7 +5,9 @@ const CODES = [
   "findtheanomaly",
   "monkeyrivals",
   "5PDPuKFwq",
-  "escape-tsunami-for-brainrots-1457898509377343500"
+  "escape-tsunami-for-brainrots-1457898509377343500",
+  "ascensionhero",
+  "bladerun"
 ];
 
 module.exports = async (req, res) => {
@@ -17,9 +19,13 @@ module.exports = async (req, res) => {
         );
         if (!r.ok) return null;
         const j = await r.json();
+        const g = j.guild;
         return {
           members: j.approximate_member_count,
-          online: j.approximate_presence_count
+          online: j.approximate_presence_count,
+          icon: g && g.icon
+            ? "https://cdn.discordapp.com/icons/" + g.id + "/" + g.icon + ".png?size=256"
+            : null
         };
       } catch (e) {
         return null;

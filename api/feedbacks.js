@@ -1,0 +1,22 @@
+module.exports = async (req, res) => {
+  const { DISCORD_BOT_TOKEN, FEEDBACKS_CHANNEL_ID } = process.env;
+  try {
+    const r = await fetch(
+      `https://discord.com/api/v10/channels/${FEEDBACKS_CHANNEL_ID}/messages?limit=50`,
+      { headers: { Authorization: `Bot ${DISCORD_BOT_TOKEN}` } }
+    );
+    if (!r.ok) throw new Error(`Discord ${r.status}`);
+    const list = (await r.json())
+      .filter(m => !m.author.bot && (m.type === 0 || m.type === 19) && m.content.trim())
+      .map(m => ({
+        name: m.author.global_name || m.author.username,
+        text: m.content.slice(0, 600),
+        date: m.timestamp
+      }));
+    res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
+    res.status(200).json(list);
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: e.message });
+  }
+};

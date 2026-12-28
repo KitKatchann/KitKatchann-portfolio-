@@ -7,7 +7,9 @@ const ENTRIES = [
   { search: "Find the Anomaly" },
   null,
   { place: "111516271682005" },
-  { place: "131623223084840" }
+  { place: "131623223084840" },
+  { search: "Ascension Hero" },
+  { place: "135915509643222" }
 ];
 
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");

@@ -8,7 +8,6 @@ const ENTRIES = [
   null,
   { place: "111516271682005" },
   { place: "131623223084840" },
-  { search: "Ascension Hero" },
   { place: "135915509643222" }
 ];
 

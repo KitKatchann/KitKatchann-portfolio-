@@ -4,7 +4,7 @@ var G=[
 {n:"Drag an Egg",r:"Server Developer",p:"20k+ peak CCU",d:"CpaupMMVP"},
 {n:"Find the Anomaly",r:"Moderator & Question Helper Manager (QHM)",p:"20k+ peak CCU",d:"findtheanomaly"},
 {n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals",si:1},
-{n:"Headliners",r:"Trial Moderator (former)",p:"800+ peak CCU",d:"5PDPuKFwq"},
+{n:"Headliners",r:"Trial Moderator",p:"800+ peak CCU",d:"5PDPuKFwq"},
 {n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
 {n:"Ascension Hero",r:"Moderator",p:"1.5k+ peak CCU",d:"ascensionhero",si:1},
 {n:"Blade Run",r:"Moderator",p:"In development",d:"bladerun",si:1},
@@ -273,4 +273,24 @@ i.style.cssText="width:100%;height:100%;border-radius:50%;object-fit:cover";
 h.appendChild(i);
 });
 }).catch(function(e){console.error(e)});
+
+/* BLACK AND WHITE BUTTERFLIES */
+(function(){
+var st=document.createElement("style");
+st.textContent=".fly{position:fixed;top:100%;z-index:20;pointer-events:none;animation:fly linear infinite}.fly svg{display:block;width:100%;animation:flap .45s ease-in-out infinite alternate}@keyframes fly{25%{transform:translate(40px,-30vh) rotate(15deg)}50%{transform:translate(-30px,-60vh) rotate(-12deg)}75%{transform:translate(35px,-90vh) rotate(10deg)}100%{transform:translate(0,-125vh)}}@keyframes flap{to{transform:scaleX(.3)}}.decor{filter:grayscale(1)}@media(prefers-reduced-motion:reduce){.fly{display:none}}";
+document.head.appendChild(st);
+var wing='<path d="M20 16C14 2 1 0 2 9s7 10 14 9C8 19 5 27 10 30s9-4 10-10c1 6 5 13 10 10s2-11-6-12c7 1 13 0 14-9S26 2 20 16z"';
+for(var i=0;i<10;i++){
+var b=document.createElement("div");
+b.className="fly";
+b.setAttribute("aria-hidden","true");
+var dark=i%2;
+b.innerHTML='<svg viewBox="0 0 40 32">'+wing+' fill="'+(dark?"#07070a":"#fff")+'" stroke="'+(dark?"#fff":"#777")+'"/></svg>';
+b.style.left=(i*10+3)+"%";
+b.style.width=(18+i*7%20)+"px";
+b.style.animationDuration=(13+i*3%11)+"s";
+b.style.animationDelay="-"+(i*4.3%17)+"s";
+document.body.appendChild(b);
+}
+})();
 /* END OF SCRIPT */

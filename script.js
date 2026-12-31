@@ -3,7 +3,7 @@ var G=[
 {n:"Ride a Pet",r:"Senior Moderator",p:"1M+ peak CCU",d:"qRzxvrDxZ"},
 {n:"Drag an Egg",r:"Server Developer",p:"20k+ peak CCU",d:"CpaupMMVP"},
 {n:"Find the Anomaly",r:"Moderator & Question Helper Manager (QHM)",p:"20k+ peak CCU",d:"findtheanomaly"},
-{n:"Headliners",r:"Trial Moderator",p:"800+ peak CCU",d:"5PDPuKFwq"},
+{n:"Headliners",r:"Trial Moderator (former)",p:"800+ peak CCU",d:"5PDPuKFwq"},
 {n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
 {n:"Ascension Hero",r:"Moderator",p:"1.5k+ peak CCU",d:"ascensionhero",si:1},
 {n:"Blade Run",r:"Moderator",p:"In development",d:"bladerun",si:1},

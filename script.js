@@ -3,11 +3,12 @@ var G=[
 {n:"Ride a Pet",r:"Senior Moderator",p:"1M+ peak CCU",d:"qRzxvrDxZ"},
 {n:"Drag an Egg",r:"Server Developer",p:"20k+ peak CCU",d:"CpaupMMVP"},
 {n:"Find the Anomaly",r:"Moderator & Question Helper Manager (QHM)",p:"20k+ peak CCU",d:"findtheanomaly"},
+{n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals",si:1,hide:1},
 {n:"Headliners",r:"Trial Moderator (former)",p:"800+ peak CCU",d:"5PDPuKFwq"},
 {n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
 {n:"Ascension Hero",r:"Moderator",p:"1.5k+ peak CCU",d:"ascensionhero",si:1},
 {n:"Blade Run",r:"Moderator",p:"In development",d:"bladerun",si:1},
-{n:"Spear and Hatch",r:"Community Manager",p:"15K+ peak CCU",d:"MbSCjVWDq"}
+{n:"Spear and Hatch",r:"Community Manager",p:"Roblox community",d:"MbSCjVWDq"}
 ];
 
 var grid=document.getElementById("grid");
@@ -37,7 +38,7 @@ return '<div class="card game'+(g.old?' old':'')+'">'+
 }).join("");
 
 var cards=[].slice.call(grid.children);
-G.forEach(function(g,i){if(g.old)grid.appendChild(cards[i])});
+G.forEach(function(g,i){if(g.old)grid.appendChild(cards[i]);if(g.hide)cards[i].remove()});
 
 function fmt(v){
 if(v<100000)return v.toLocaleString();
@@ -73,7 +74,7 @@ function applyG(l){
 var sp=0,sv=0,sf=0;
 l.forEach(function(g,i){
 var c=cards[i];
-if(!c||!g)return;
+if(!c||!g||G[i].hide)return;
 if(g.icon)c.querySelector(".icon").innerHTML='<img alt="" src="'+g.icon+'">';
 if(typeof g.playing==="number"){
 c.querySelector(".live").textContent=g.playing.toLocaleString()+" playing now";
@@ -94,7 +95,7 @@ function applyS(l){
 var sm=0,so=0;
 l.forEach(function(s,i){
 var c=cards[i];
-if(!c||!s)return;
+if(!c||!s||G[i].hide)return;
 if(G[i]&&G[i].si&&s.icon)c.querySelector(".icon").innerHTML='<img alt="" src="'+s.icon+'">';
 if(typeof s.members!=="number")return;
 sm+=s.members;so+=s.online||0;

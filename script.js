@@ -8,7 +8,7 @@ var G=[
 {n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
 {n:"Ascension Hero",r:"Moderator",p:"1.5k+ peak CCU",d:"ascensionhero",si:1},
 {n:"Blade Run",r:"Moderator",p:"In development",d:"bladerun",si:1},
-{n:"Spear and Hatch",r:"Community Manager",p:"Roblox community",d:"MbSCjVWDq"}
+{n:"Spear and Hatch",r:"Community Manager",p:"15K+ peak CCU",d:"MbSCjVWDq"}
 ];
 
 var grid=document.getElementById("grid");

@@ -4,11 +4,11 @@ var G=[
 {n:"Drag an Egg",r:"Server Developer",p:"20k+ peak CCU",d:"CpaupMMVP"},
 {n:"Find the Anomaly",r:"Moderator & Question Helper Manager (QHM)",p:"20k+ peak CCU",d:"findtheanomaly"},
 {n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals",si:1,hide:1},
-{n:"Headliners",r:"Trial Moderator (former)",p:"800+ peak CCU",d:"5PDPuKFwq"},
+{n:"Headliners",r:"Trial Moderator (former)",p:"800+ peak CCU",d:"5PDPuKFwq",old:1},
 {n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
-{n:"Ascension Hero",r:"Moderator",p:"1.5k+ peak CCU",d:"ascensionhero",si:1},
+{n:"Ascension Hero",r:"Moderator",p:"2.5k+ peak CCU",d:"ascensionhero",si:1},
 {n:"Blade Run",r:"Moderator",p:"In development",d:"bladerun",si:1},
-{n:"Spear and Hatch",r:"Community Manager",p:"Roblox community",d:"MbSCjVWDq"}
+{n:"Spear and Hatch",r:"Community Manager",p:"20k+ peak CCU",d:"MbSCjVWDq"}
 ];
 
 var grid=document.getElementById("grid");
@@ -38,7 +38,7 @@ return '<div class="card game'+(g.old?' old':'')+'">'+
 }).join("");
 
 var cards=[].slice.call(grid.children);
-G.forEach(function(g,i){if(g.old)grid.appendChild(cards[i]);if(g.hide)cards[i].remove()});
+[8,2,0,1,3,6,7,4,5].forEach(function(i){grid.appendChild(cards[i])});
 
 function fmt(v){
 if(v<100000)return v.toLocaleString();

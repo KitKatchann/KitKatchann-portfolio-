@@ -3,10 +3,9 @@ var G=[
 {n:"Ride a Pet",r:"Senior Moderator",p:"1M+ peak CCU",d:"qRzxvrDxZ"},
 {n:"Drag an Egg",r:"Server Developer",p:"20k+ peak CCU",d:"CpaupMMVP"},
 {n:"Find the Anomaly",r:"Moderator & Question Helper Manager (QHM)",p:"20k+ peak CCU",d:"findtheanomaly"},
-{n:"Monkey Rivals",r:"Assistant Manager",p:"In development",d:"monkeyrivals",si:1,hide:1},
 {n:"Headliners",r:"Trial Moderator (former)",p:"800+ peak CCU",d:"5PDPuKFwq",old:1},
 {n:"Escape Tsunami For Brainrot",r:"Senior Moderator (former)",p:"1M+ peak CCU",d:"escape-tsunami-for-brainrots-1457898509377343500",old:1},
-{n:"Ascension Hero",r:"Moderator",p:"2.5k+ peak CCU",d:"ascensionhero",si:1},
+{n:"Ascension Hero",r:"Moderator",p:"1.5k+ peak CCU",d:"ascensionhero",si:1},
 {n:"Blade Run",r:"Moderator",p:"In development",d:"bladerun",si:1},
 {n:"Spear and Hatch",r:"Community Manager",p:"20k+ peak CCU",d:"MbSCjVWDq"}
 ];
@@ -38,6 +37,7 @@ return '<div class="card game'+(g.old?' old':'')+'">'+
 }).join("");
 
 var cards=[].slice.call(grid.children);
+/* highest role first, former roles last */
 [8,2,0,1,3,6,7,4,5].forEach(function(i){grid.appendChild(cards[i])});
 
 function fmt(v){
@@ -71,10 +71,11 @@ if(e)e.textContent=v;
 }
 
 function applyG(l){
+if(l.length===10)l.splice(4,1); /* drops an old entry if the API still sends 10 */
 var sp=0,sv=0,sf=0;
 l.forEach(function(g,i){
 var c=cards[i];
-if(!c||!g||G[i].hide)return;
+if(!c||!g)return;
 if(g.icon)c.querySelector(".icon").innerHTML='<img alt="" src="'+g.icon+'">';
 if(typeof g.playing==="number"){
 c.querySelector(".live").textContent=g.playing.toLocaleString()+" playing now";
@@ -92,10 +93,11 @@ setT("tp",sp);setT("tv",sv);setT("tf",sf);
 }
 
 function applyS(l){
+if(l.length===10)l.splice(4,1); /* drops an old entry if the API still sends 10 */
 var sm=0,so=0;
 l.forEach(function(s,i){
 var c=cards[i];
-if(!c||!s||G[i].hide)return;
+if(!c||!s)return;
 if(G[i]&&G[i].si&&s.icon)c.querySelector(".icon").innerHTML='<img alt="" src="'+s.icon+'">';
 if(typeof s.members!=="number")return;
 sm+=s.members;so+=s.online||0;

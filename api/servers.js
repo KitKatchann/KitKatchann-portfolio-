@@ -3,6 +3,7 @@ const CODES = [
   "qRzxvrDxZ",
   "CpaupMMVP",
   "findtheanomaly",
+  "monkeyrivals",
   "5PDPuKFwq",
   "escape-tsunami-for-brainrots-1457898509377343500",
   "ascensionhero",
